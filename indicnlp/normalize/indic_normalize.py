@@ -337,7 +337,7 @@ class DevanagariNormalizer(BaseNormalizer):
 
     """
 
-    NUKTA = "\\u093C"
+    NUKTA = "\u093C"
 
     def __init__(
         self,
@@ -354,7 +354,7 @@ class DevanagariNormalizer(BaseNormalizer):
             do_normalize_chandras,
             do_normalize_vowel_ending,
         )
-        self.visarga_pattern = re.compile(r"([\\u0900-\\u097f]):")
+        self.visarga_pattern = re.compile(r"([\u0900-\u097f]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -383,7 +383,7 @@ class DevanagariNormalizer(BaseNormalizer):
         text = text.replace("\u007c", "\u0964")
 
         # correct visarga
-        text = self.visarga_pattern.sub("\\\\1\\u0903", text)
+        text = self.visarga_pattern.sub("\\1\u0903", text)
 
         return text
 
@@ -424,7 +424,7 @@ class GurmukhiNormalizer(BaseNormalizer):
     * replace colon ':' by visarga if the colon follows a charcter in this script
     """
 
-    NUKTA = "\\u0A3C"
+    NUKTA = "\u0A3C"
 
     VOWEL_NORM_MAPS = {
         ## http://www.unicode.org/versions/Unicode12.1.0/ch12.pdf
@@ -462,8 +462,8 @@ class GurmukhiNormalizer(BaseNormalizer):
         self.do_canonicalize_tippi = do_canonicalize_tippi
         self.do_replace_vowel_bases = do_replace_vowel_bases
         if self.do_canonicalize_addak:
-            self.addak_pattern = re.compile(r"\\u0a71(.)")
-        self.visarga_pattern = re.compile(r"([\\u0a00-\\u0a7f]):")
+            self.addak_pattern = re.compile(r"\u0a71(.)")
+        self.visarga_pattern = re.compile(r"([\u0a00-\u0a7f]):")
 
     def _normalize_vowels(self, text):
         """ """
@@ -492,7 +492,7 @@ class GurmukhiNormalizer(BaseNormalizer):
         # Addak
         if self.do_canonicalize_addak:
             ## replace addak+consonant with consonat+halant+consonant
-            text = self.addak_pattern.sub("\\\\1\\u0a4d\\\\1", text)
+            text = self.addak_pattern.sub("\\1\u0a4d\\1", text)
 
         # Tippi
         if self.do_canonicalize_tippi:
@@ -525,7 +525,7 @@ class GurmukhiNormalizer(BaseNormalizer):
         text = text.replace("\u007c", "\u0964")
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0a03", text)
+        text = self.visarga_pattern.sub("\\1\u0a03", text)
 
         return text
 
@@ -537,7 +537,7 @@ class GujaratiNormalizer(BaseNormalizer):
     * replace colon ':' by visarga if the colon follows a charcter in this script
     """
 
-    NUKTA = "\\u0ABC"
+    NUKTA = "\u0ABC"
 
     def __init__(
         self,
@@ -554,7 +554,7 @@ class GujaratiNormalizer(BaseNormalizer):
             do_normalize_chandras,
             do_normalize_vowel_ending,
         )
-        self.visarga_pattern = re.compile(r"([\\u0a80-\\u0aff]):")
+        self.visarga_pattern = re.compile(r"([\u0a80-\u0aff]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -570,7 +570,7 @@ class GujaratiNormalizer(BaseNormalizer):
         text = text.replace("\u0ae5", "\u0965")
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0a83", text)
+        text = self.visarga_pattern.sub("\\1\u0a83", text)
 
         return text
 
@@ -586,7 +586,7 @@ class OriyaNormalizer(BaseNormalizer):
     * replace colon ':' by visarga if the colon follows a charcter in this script
     """
 
-    NUKTA = "\\u0B3C"
+    NUKTA = "\u0B3C"
 
     VOWEL_NORM_MAPS = {
         ## See Table 12-22 in http://www.unicode.org/versions/Unicode12.1.0/ch12.pdf
@@ -612,7 +612,7 @@ class OriyaNormalizer(BaseNormalizer):
             do_normalize_vowel_ending,
         )
         self.do_remap_wa = do_remap_wa
-        self.visarga_pattern = re.compile(r"([\\u0b00-\\u0b7f]):")
+        self.visarga_pattern = re.compile(r"([\u0b00-\u0b7f]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -657,7 +657,7 @@ class OriyaNormalizer(BaseNormalizer):
         # ignore
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0b03", text)
+        text = self.visarga_pattern.sub("\\1\u0b03", text)
 
         return text
 
@@ -672,7 +672,7 @@ class BengaliNormalizer(BaseNormalizer):
     * replace colon ':' by visarga if the colon follows a charcter in this script
     """
 
-    NUKTA = "\\u09BC"
+    NUKTA = "\u09BC"
 
     def __init__(
         self,
@@ -691,7 +691,7 @@ class BengaliNormalizer(BaseNormalizer):
             do_normalize_vowel_ending,
         )
         self.do_remap_assamese_chars = do_remap_assamese_chars
-        self.visarga_pattern = re.compile(r"([\\u0980-\\u09ff]):")
+        self.visarga_pattern = re.compile(r"([\u0980-\u09ff]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -724,7 +724,7 @@ class BengaliNormalizer(BaseNormalizer):
         text = text.replace("\u09c7\u09d7", "\u09cc")
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0983", text)
+        text = self.visarga_pattern.sub("\\1\u0983", text)
 
         return text
 
@@ -752,7 +752,7 @@ class TamilNormalizer(BaseNormalizer):
             do_normalize_chandras,
             do_normalize_vowel_ending,
         )
-        self.visarga_pattern = re.compile(r"([\\u0b80-\\u0bff]):")
+        self.visarga_pattern = re.compile(r"([\u0b80-\u0bff]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -770,7 +770,7 @@ class TamilNormalizer(BaseNormalizer):
         text = text.replace("\u0bc6\u0bd7", "\u0bcc")
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0b83", text)
+        text = self.visarga_pattern.sub("\\1\u0b83", text)
 
         return text
 
@@ -798,7 +798,7 @@ class TeluguNormalizer(BaseNormalizer):
             do_normalize_chandras,
             do_normalize_vowel_ending,
         )
-        self.visarga_pattern = re.compile(r"([\\u0c00-\\u0c7f]):")
+        self.visarga_pattern = re.compile(r"([\u0c00-\u0c7f]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -813,7 +813,7 @@ class TeluguNormalizer(BaseNormalizer):
         text = text.replace("\u0c46\u0c56", "\u0c48")
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0c03", text)
+        text = self.visarga_pattern.sub("\\1\u0c03", text)
 
         return text
 
@@ -844,7 +844,7 @@ class KannadaNormalizer(BaseNormalizer):
             do_normalize_chandras,
             do_normalize_vowel_ending,
         )
-        self.visarga_pattern = re.compile(r"([\\u0c80-\\u0cff]):")
+        self.visarga_pattern = re.compile(r"([\u0c80-\u0cff]):")
 
     def normalize(self, text):
         # common normalization for Indic scripts
@@ -863,7 +863,7 @@ class KannadaNormalizer(BaseNormalizer):
         text = text.replace("\u0cca\u0cd5", "\u0ccb")
 
         # correct visarge
-        text = self.visarga_pattern.sub("\\\\1\\u0c83", text)
+        text = self.visarga_pattern.sub("\\1\u0c83", text)
 
         return text
 
@@ -913,7 +913,7 @@ class MalayalamNormalizer(BaseNormalizer):
         )
         self.do_canonicalize_chillus = do_canonicalize_chillus
         self.do_correct_geminated_T = do_correct_geminated_T
-        self.visarga_pattern = re.compile(r"([\\u0d00-\\u0d7f]):")
+        self.visarga_pattern = re.compile(r"([\u0d00-\u0d7f]):")
 
     def normalize(self, text):
         # Change from old encoding of chillus (till Unicode 5.0) to new encoding
@@ -949,7 +949,7 @@ class MalayalamNormalizer(BaseNormalizer):
             text = self._correct_geminated_T(text)
 
         # correct visarga
-        text = self.visarga_pattern.sub("\\\\1\\u0d03", text)
+        text = self.visarga_pattern.sub("\\1\u0d03", text)
 
         return text
 
